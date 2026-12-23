@@ -52,7 +52,7 @@
 
       proton-vpn # vpn
       mpv # video player
-      fooyin # audio player
+      harmonoid # audio player
       audacity # audio recorder / editor
       speedcrunch # calculator
       vscode # code editor
@@ -62,7 +62,7 @@
       variety # wallpapers
       bruno # rest client
       deluge # torrent client
-      pureref # notes with imgaes
+      # pureref # notes with imgaes
       anki # flash cards for learning
     ])
     ++ (with pkgs-unstable; [
@@ -81,7 +81,7 @@
       libreoffice-qt-stable # office suite
       hunspell # libre office spell check
       hunspellDicts.uk_UA # libre office spell check
-      floorp-bin # browser
+      librewolf # browser
       google-chrome # browser
       nextcloud-client # cloud storage
       beeper # messaging app
@@ -104,8 +104,9 @@
       Restart = "on-failure";
       RestartSec = 5;
     };
-    wantedBy = ["default.target"];
-    after = ["graphical.target"];
+    wantedBy = ["graphical-session.target"];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session.target"];
   };
   systemd.user.services.discord = {
     serviceConfig = {
@@ -113,8 +114,9 @@
       Restart = "on-failure";
       RestartSec = 5;
     };
-    wantedBy = ["default.target"];
-    after = ["graphical.target"];
+    wantedBy = ["graphical-session.target"];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session.target"];
   };
   systemd.user.services.beeper = {
     serviceConfig = {
@@ -122,8 +124,9 @@
       Restart = "on-failure";
       RestartSec = 5;
     };
-    wantedBy = ["default.target"];
-    after = ["graphical.target"];
+    wantedBy = ["graphical-session.target"];
+    partOf = ["graphical-session.target"];
+    after = ["graphical-session.target"];
   };
   systemd.services.bins = {
     script = ''

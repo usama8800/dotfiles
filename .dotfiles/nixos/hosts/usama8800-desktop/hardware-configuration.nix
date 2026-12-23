@@ -61,5 +61,6 @@
   # Temp check as sudo: `echo enabled > /sys/bus/usb/devices/BUS-DEVICE/power/wakeup`
   services.udev.extraRules = ''
     ACTION=="add" SUBSYSTEM=="usb" ATTR{idVendor}=="1bcf" ATTR{power/wakeup}="enabled"
+    ACTION=="add" SUBSYSTEM=="usb" ATTR{idVendor}=="30fa" ATTR{power/wakeup}="enabled"
   '';
 }

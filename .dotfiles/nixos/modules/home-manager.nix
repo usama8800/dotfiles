@@ -71,12 +71,37 @@
           location = "bottom";
           screen = "all";
           widgets = [
-            "org.kde.plasma.kickoff"
+            {
+              kickoff.settings.General = {
+                favorites = lib.concatStringsSep "," [
+                  "systemsettings.desktop"
+                  "steam.desktop"
+                  "obsidian.desktop"
+                ];
+                # Re-import `favorites` into the stats DB each time the panel is recreated
+                favoritesPortedToKAstats = false;
+              };
+            }
             "org.kde.plasma.pager"
-            "org.kde.plasma.icontasks"
+            {
+              iconTasks = {
+                behavior.grouping.method = "none";
+                launchers = [
+                  "applications:org.kde.dolphin.desktop"
+                  "applications:org.kde.konsole.desktop"
+                  "applications:librewolf.desktop"
+                  "applications:code.desktop"
+                ];
+              };
+            }
             "org.kde.plasma.marginsseparator"
             "org.kde.plasma.systemtray"
-            "org.kde.plasma.digitalclock"
+            {
+              digitalClock.date = {
+                enable = true;
+                format.custom = "ddd, d MMM yy";
+              };
+            }
             "org.kde.plasma.showdesktop"
           ];
         }

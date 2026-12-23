@@ -23,6 +23,7 @@ USAGE="Usage:  ${CMD:=${0##*/}} [(-v|--verbose)] [--name=TEXT] [(-o|--output) FI
 #/   steam
 #/   audio
 #/   nix
+#/   plasma: force plasma-manager to re-apply the panel layout
 #/   psql-collate: refresh postgres collation version for all databases (except template0) and reindex
 #/   -h, --help: Display this help message
 help() {
@@ -50,6 +51,10 @@ while [ "$1" != "$EOL" ]; do
   audio)
     systemctl --user restart pipewire pipewire-pulse wireplumber bluetooth.target
     ;;
+  plasma)
+    rm -f "$HOME/.local/share/plasma-manager/last_run_desktop_script_panels"
+    "$HOME/.local/share/plasma-manager/run_all.sh"
+    ;;
   psql-collate)
     PSQL_USER="${PSQL_COLLATE_USER:-postgres}"
     # template0 uses the unversioned "C" locale by design, so refreshing it
@@ -76,7 +81,6 @@ while [ "$1" != "$EOL" ]; do
     ;;
   -h | --help)
     help
-    exit 0
     ;;
 
   # process special cases

@@ -1,20 +1,16 @@
 # Dotfiles
 
 ## Setup
+
 - cd into `~/.dotfiles`
 - `git clone --bare <url>`
 - `git --git-dir=dotfiles.git/ --work-tree=$HOME checkout`
 - `./setup`
 
 ## Manual things
+
 - Plasma
   - Mouse acceleration off
-  - All Screen Panels
-    - Configure digital clock
-      - Time format "ddd d MMM"
-    - Taskbar
-      - Pins
-      - Ungroup
 - Dolphin
   - Remove folders panel (F7)
   - Toolbar
@@ -35,7 +31,6 @@
   - Tampermonkey
   - Tab Sessions
 - VSCode
-  - Codeium
   - Wakatime
 - Postgres
   - `sudo su - postgres`

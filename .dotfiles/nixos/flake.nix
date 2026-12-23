@@ -66,7 +66,6 @@
                 (final: prev: let
                   unstablePackages = [
                     "vscode"
-                    "pureref"
                   ];
                 in
                   prev.lib.genAttrs unstablePackages (name: pkgs-unstable.${name}))
